@@ -217,7 +217,7 @@ networks:
   bai1_net:
     driver: bridge
 ```
-![Minh chứng bước tiếp theo](images/0c10d4a4-91f7-4abd-91cc-4f1164557c92.jfif)
+![Minh chứng](images/b164fac9-623c-4e32-94e7-86266c330cdf%20(1).jfif)
 ![Minh chứng bước tiếp theo 4](images/3471757b-a747-495c-9d25-40789adaf70b.jfif)
 ![Minh chứng bước tiếp theo 5](images/6a3fdf2e-f480-4e8d-9c57-016c863b3a7c(1).jfif)
 # 4. Cấu hình Web Server (Reverse Proxy / Virtual Host): Cấu hình Nginx để vận hành độc lập 02 website tĩnh hoặc động tương ứng với 02 tên miền (hoặc tên miền phụ) khác nhau.
