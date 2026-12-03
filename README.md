@@ -104,7 +104,7 @@ Sau khi khởi động lại máy và vào terminal Ubuntu, kiểm tra hệ đi�
 ```bash
 uname -a
 ```
-<img width="684" height="382" alt="image" src="https://github.com/user-attachments/assets/d7c65f6b-3e8b-40ff-a535-bde22a4ccd3f" />
+![Kiểm tra hệ điều hành Ubuntu](images/0436ad73-92da-44fb-b2b1-d6b48fddbfba%20(1).jfif)
 
 # 2. Cài đặt Docker Compose trên OS Linux
 
@@ -126,7 +126,7 @@ newgrp docker
 docker --version
 docker compose version
 ```
-<img width="749" height="422" alt="image" src="https://github.com/user-attachments/assets/572ce5a4-d64c-4db1-a9ef-a039d3db2ca8" />
+![Minh chứng bước tiếp theo](images/089fcc58-cd71-4373-9880-ae182542d9ab.jfif)
 
 # 3. Cài các dịch vụ trên Docker Compose (nginx, nodered, mariadb, phpmyadmin, cloudflared)
 
@@ -217,10 +217,9 @@ networks:
   bai1_net:
     driver: bridge
 ```
-<img width="684" height="379" alt="image" src="https://github.com/user-attachments/assets/8602bd21-ed13-46d3-9487-efadd73879fe" />
-<img width="659" height="383" alt="image" src="https://github.com/user-attachments/assets/eebd82b2-304e-4184-bede-a75717458b0a" />
-<img width="698" height="386" alt="image" src="https://github.com/user-attachments/assets/37fd5397-6eb1-44e5-9a64-34a8803a4a70" />
-
+![Minh chứng bước tiếp theo](images/0c10d4a4-91f7-4abd-91cc-4f1164557c92.jfif)
+![Minh chứng 3](images/0c10d4a4-91f7-4abd-91cc-4f1164557c92.jfif)
+![Minh chứng 4](images/3471757b-a747-495c-9d25-40789adaf70b.jfif)
 # 4. Cấu hình Web Server (Reverse Proxy / Virtual Host): Cấu hình Nginx để vận hành độc lập 02 website tĩnh hoặc động tương ứng với 02 tên miền (hoặc tên miền phụ) khác nhau.
 
 -Khi 2 domain cùng trỏ về máy chủ Nginx, Nginx dựa vào HTTP header Host và khai báo server_name trong từng khối server để phân biệt.
@@ -257,8 +256,8 @@ cat << 'EOF' > web2/index.html
 </html>
 EOF
 ```
-<img width="680" height="385" alt="image" src="https://github.com/user-attachments/assets/0f73f32b-8aec-48da-8250-170d7e4b1473" />
-<img width="710" height="383" alt="image" src="https://github.com/user-attachments/assets/0887e501-f3da-40e0-9883-8a10899af081" />
+![Minh chứng bước tiếp theo](images/73936c1d-40c3-4c3f-9fc6-d2c86651ee33.jfif)
+![Minh chứng bước tiếp theo](images/97468a44-d6e5-4c74-ba7e-535ed3585c35.jfif)
 
 # III. Tổng kết và Bài học Kinh nghiệm 
 
@@ -331,7 +330,7 @@ location /api/ {
     proxy_set_header X-Forwarded-Proto $scheme;
 }
 ```
-<img width="580" height="326" alt="image" src="https://github.com/user-attachments/assets/49933355-4d71-41a3-96ba-744c696bb70e" />
+![Minh chứng bước tiếp theo](images/b6ec28f8-02f7-41a4-a9d7-c1f0...jfif)
 
 **Bước 2**:Tạo luồng API trên Node-RED
 - Mở trình duyệt (trên Ubuntu hoặc máy tính theo IP máy ảo Ubuntu) vào http://<IP_UBUNTU>:1880 (hoặc http://localhost:1880 nếu mở ngay trên Ubuntu).
@@ -382,19 +381,18 @@ Kéo chuột nối chấm tròn phải của http in sang chấm tròn trái c�
 
 Nhìn góc trên cùng bên phải của giao diện Node-RED, bấm nút màu đỏ Deploy (nếu không thấy nút Deploy trên khung hiện tại, bạn có thể bấm biểu tượng phóng to cửa sổ hoặc cuộn thanh ngang/dọc ở cửa sổ VMware).
 
-<img width="686" height="378" alt="image" src="https://github.com/user-attachments/assets/833a227f-895d-4c06-a5de-c096606c98db" />
-
+![Minh chứng bước tiếp theo](images/ten-file-anh-tuong-ung.jfif)
 
 **Bước 4:** Kiểm tra JSON API
 Mở tab mới trong Firefox và truy cập http://localhost:1880/tacke (hoặc http://localhost/api/tacke qua Nginx).
 
 Khi thấy dữ liệu JSON trả về có ok: 1, msg: "thành công", total: 1689 và dssv xếp giảm dần (An, David, Bình, Cốp):
-<img width="683" height="388" alt="image" src="https://github.com/user-attachments/assets/57880d2c-c152-4bca-8042-6f72320c63ff" />
+![Minh chứng bước tiếp theo](images/ten-file-anh-tuong-ung.jfif)
 
 **Bước 5:** Cập nhật web1/index.html và bấm nút gọi API
 Quay lại cửa sổ Terminal trên Ubuntu (biểu tượng >_ ở thanh dock bên trái), chạy lệnh ghi web1/index.html với thông tin của bạn (Ngô Thị Hiền, K225480106014, K58KTPM) 
 
-<img width="687" height="382" alt="image" src="https://github.com/user-attachments/assets/03f86d20-de75-4599-bfcb-1baf350e72c5" />
+![Minh chứng bước tiếp theo](images/ten-file-anh-tuong-ung.jfif)
 
 ## Cập nhật web1/index.html và gọi API trên giao diện
 Chuyển sang cửa sổ Terminal (biểu tượng >_ ở thanh bên trái màn hình Ubuntu) và chạy lệnh ghi web1/index.html với đầy đủ thông tin cá nhân của bạn (Ngô Thị Hiền, K225480106014, K58KTPM, Lập trình Web, Thầy Đỗ Duy Cốp):
@@ -520,7 +518,7 @@ Mở http://localhost/ trên Firefox (hoặc tải lại nếu đang mở), bấ
   
    - Ô tổng cộng 1,689 VNĐ
  
- <img width="680" height="379" alt="image" src="https://github.com/user-attachments/assets/691ce358-91a8-40a2-b6ec-dc7778ba52fe" />
+![Minh chứng bước tiếp theo](images/ten-file-anh-tuong-ung.jfif)
  
 ## III.Tổng kết và bài học rút ra
 
