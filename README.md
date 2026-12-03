@@ -105,7 +105,7 @@ Sau khi khởi động lại máy và vào terminal Ubuntu, kiểm tra hệ đi�
 uname -a
 ```
 
-![Kiểm tra hệ điều hành Ubuntu](images/0436ad73-92da-44fb-b2b1-d6b48fddbfba%20(1).jfif)
+![Minh chứng](images/eb280f9c-6116-40a4-9990-722ec793d393(3).jfif)
 
 # 2. Cài đặt Docker Compose trên OS Linux
 
