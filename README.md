@@ -104,8 +104,7 @@ Sau khi khởi động lại máy và vào terminal Ubuntu, kiểm tra hệ đi�
 ```bash
 uname -a
 ```
-
-![Minh chứng](images/eb280f9c-6116-40a4-9990-722ec793d393(3).jfif)
+![Minh chứng](images/eb280f9c-6116-40a4-9990-722ec793d393%20(3).jfif)
 
 # 2. Cài đặt Docker Compose trên OS Linux
 
