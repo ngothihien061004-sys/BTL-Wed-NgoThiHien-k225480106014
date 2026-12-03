@@ -218,8 +218,8 @@ networks:
     driver: bridge
 ```
 ![Minh chứng](images/b164fac9-623c-4e32-94e7-86266c330cdf%20(1).jfif)
-![Minh chứng bước tiếp theo 4](images/3471757b-a747-495c-9d25-40789adaf70b.jfif)
-![Minh chứng bước tiếp theo 5](images/6a3fdf2e-f480-4e8d-9c57-016c863b3a7c(1).jfif)
+![Minh chứng](images/68993771-1686-4524-b141-9762fd97dc14%20(1).jfif)
+![Minh chứng](images/e494a7bc-f6ad-4e54-b384-416457a82d29%20(2).jfif)
 # 4. Cấu hình Web Server (Reverse Proxy / Virtual Host): Cấu hình Nginx để vận hành độc lập 02 website tĩnh hoặc động tương ứng với 02 tên miền (hoặc tên miền phụ) khác nhau.
 
 -Khi 2 domain cùng trỏ về máy chủ Nginx, Nginx dựa vào HTTP header Host và khai báo server_name trong từng khối server để phân biệt.
