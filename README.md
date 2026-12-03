@@ -386,12 +386,12 @@ Nhìn góc trên cùng bên phải của giao diện Node-RED, bấm nút màu �
 Mở tab mới trong Firefox và truy cập http://localhost:1880/tacke (hoặc http://localhost/api/tacke qua Nginx).
 
 Khi thấy dữ liệu JSON trả về có ok: 1, msg: "thành công", total: 1689 và dssv xếp giảm dần (An, David, Bình, Cốp):
-![Minh chứng bước tiếp theo](images/ten-file-anh-tuong-ung.jfif)
+![Minh chứng](images/e84d17bb-068d-4296-9f8e-d1cd67ae2cf4%20(1).jfif)
 
 **Bước 5:** Cập nhật web1/index.html và bấm nút gọi API
 Quay lại cửa sổ Terminal trên Ubuntu (biểu tượng >_ ở thanh dock bên trái), chạy lệnh ghi web1/index.html với thông tin của bạn (Ngô Thị Hiền, K225480106014, K58KTPM) 
 
-![Minh chứng bước tiếp theo](images/ten-file-anh-tuong-ung.jfif)
+![Minh chứng](images/62764bd8-0a8e-495c-8a81-beed1e38aada%20(4).jfif)
 
 ## Cập nhật web1/index.html và gọi API trên giao diện
 Chuyển sang cửa sổ Terminal (biểu tượng >_ ở thanh bên trái màn hình Ubuntu) và chạy lệnh ghi web1/index.html với đầy đủ thông tin cá nhân của bạn (Ngô Thị Hiền, K225480106014, K58KTPM, Lập trình Web, Thầy Đỗ Duy Cốp):
@@ -516,8 +516,7 @@ Mở http://localhost/ trên Firefox (hoặc tải lại nếu đang mở), bấ
    - Bảng danh sách đã sắp xếp giảm dần theo tiền (An, David, Bình, Cốp)
   
    - Ô tổng cộng 1,689 VNĐ
- 
-![Minh chứng bước tiếp theo](images/ten-file-anh-tuong-ung.jfif)
+![Minh chứng](images/5d447a23-2a06-4bcf-8aad-62a6d8632b55%20(1).jfif)
  
 ## III.Tổng kết và bài học rút ra
 
