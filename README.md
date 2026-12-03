@@ -380,7 +380,7 @@ Kéo chuột nối chấm tròn phải của http in sang chấm tròn trái c�
 
 Nhìn góc trên cùng bên phải của giao diện Node-RED, bấm nút màu đỏ Deploy (nếu không thấy nút Deploy trên khung hiện tại, bạn có thể bấm biểu tượng phóng to cửa sổ hoặc cuộn thanh ngang/dọc ở cửa sổ VMware).
 
-![Minh chứng bước tiếp theo](images/ten-file-anh-tuong-ung.jfif)
+![Minh chứng](images/4f32134a-5094-4d9b-b6c9-d4d190b0e840%20(1).jfif)
 
 **Bước 4:** Kiểm tra JSON API
 Mở tab mới trong Firefox và truy cập http://localhost:1880/tacke (hoặc http://localhost/api/tacke qua Nginx).
