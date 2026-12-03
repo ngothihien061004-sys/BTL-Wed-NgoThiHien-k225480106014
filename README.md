@@ -45,7 +45,7 @@ Nhìn chung, qua từng bước từ tạo cấu trúc thư mục, viết trang 
 # BÀI TẬP 1: XÂY DỰNG HẠ TẦNG MÁY CHỦ VÀ TRIỂN KHAI ĐA TÊN MIỀN (MULTI-DOMAIN HOSTING)
 # I. Cơ sở lý thuyết chi tiết 
 
-1.1. Công nghệ Ảo hóa và Hệ điều hành Linux Server
+# 1.1. Công nghệ Ảo hóa và Hệ điều hành Linux Server
 
 Ảo hóa phần cứng (Hardware Virtualization): Công nghệ cho phép chia sẻ tài nguyên vật lý (CPU, RAM, Ổ đĩa, Card mạng) của một máy chủ vật lý (Host Machine) thành nhiều môi trường máy tính ảo độc lập (Guest Machine) thông qua lớp phần mềm quản lý Hypervisor.
 
