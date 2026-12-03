@@ -126,7 +126,7 @@ newgrp docker
 docker --version
 docker compose version
 ```
-![Minh chứng bước tiếp theo](images/0c10d4a4-91f7-4abd-91cc-4f1164557c92.jfif)
+![Minh chứng](images/3156875f-e027-438b-969a-ae88a874d9fa%20(1).jfif)
 
 # 3. Cài các dịch vụ trên Docker Compose (nginx, nodered, mariadb, phpmyadmin, cloudflared)
 
