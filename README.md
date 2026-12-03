@@ -329,7 +329,7 @@ location /api/ {
     proxy_set_header X-Forwarded-Proto $scheme;
 }
 ```
-![Minh chứng bước tiếp theo](images/b6ec28f8-02f7-41a4-a9d7-c1f0...jfif)
+![Minh chứng](images/75697018-9d76-48aa-a38a-74ef50a31011%20(1).jfif)
 
 **Bước 2**:Tạo luồng API trên Node-RED
 - Mở trình duyệt (trên Ubuntu hoặc máy tính theo IP máy ảo Ubuntu) vào http://<IP_UBUNTU>:1880 (hoặc http://localhost:1880 nếu mở ngay trên Ubuntu).
