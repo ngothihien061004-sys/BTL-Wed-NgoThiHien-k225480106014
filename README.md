@@ -256,9 +256,8 @@ cat << 'EOF' > web2/index.html
 </html>
 EOF
 ```
-![Minh chứng bước tiếp theo](images/73936c1d-40c3-4c3f-9fc6-d2c86651ee33.jfif)
-![Minh chứng bước tiếp theo](images/97468a44-d6e5-4c74-ba7e-535ed3585c35.jfif)
-
+![Minh chứng](images/40548301-ff7e-412f-a110-5253ad1c22e2%20(1).jfif)
+![Minh chứng](images/5cc125eb-a9d9-4590-a7ba-02071ffdbc0c%20(1).jfif)
 # III. Tổng kết và Bài học Kinh nghiệm 
 
 # 3.1. Phân tích Sự cố / Lỗi kỹ thuật gặp phải và Phương pháp khắc phục
