@@ -105,6 +105,7 @@ Sau khi khởi động lại máy và vào terminal Ubuntu, kiểm tra hệ đi�
 uname -a
 ```
 <img width="684" height="382" alt="image" src="https://github.com/user-attachments/assets/d7c65f6b-3e8b-40ff-a535-bde22a4ccd3f" />
+
 # 2. Cài đặt Docker Compose trên OS Linux
 
 -Docker Engine: Chạy các container cô lập, chia sẻ kernel với host Linux nên nhẹ và khởi động nhanh.
@@ -126,6 +127,7 @@ docker --version
 docker compose version
 ```
 <img width="749" height="422" alt="image" src="https://github.com/user-attachments/assets/572ce5a4-d64c-4db1-a9ef-a039d3db2ca8" />
+
 # 3. Cài các dịch vụ trên Docker Compose (nginx, nodered, mariadb, phpmyadmin, cloudflared)
 
 -`nginx`: Web server & Reverse Proxy, nhận traffic cổng 80 (hoặc 443) và điều hướng tới đúng website/dịch vụ.
@@ -284,13 +286,14 @@ EOF
 
 
 # BÀI TẬP 2: XÂY DỰNG VÀ TÍCH HỢP DỊCH VỤ API (KẾ THỪA HẠ TẦNG BÀI TẬP 1)
-# 1. Cơ sở lý thuyết chi tiết (Bài tập 2)
+# I. Cơ sở lý thuyết chi tiết 
 
 # 1.1. Kiến trúc RESTful API và Định dạng Chuẩn hóa JSON
 
 - REST (Representational State Transfer): Kiến trúc thiết kế các ứng dụng web thông qua giao thức HTTP chuẩn. REST tập trung vào việc quản lý tài nguyên (Resources) thông qua các URI và các phương thức HTTP chuẩn (`GET, POST, PUT, DELETE`). RESTful API có tính chất Phi trạng thái (`Stateless`), tức là mỗi yêu cầu từ client chứa đầy đủ thông tin cần thiết để server thực thi độc lập.
 
 - Định dạng JSON (JavaScript Object Notation): Chuẩn dữ liệu mã nguồn mở nhẹ, dựa trên cấu trúc phân cấp cặp khóa - giá trị (`key: value`) hoặc danh sách đối tượng mảng (`[ ... ]`). JSON trở thành chuẩn chung tuyệt đối trong trao đổi dữ liệu giữa Backend và Frontend nhờ tốc độ phân tích (parse) cực nhanh trong JavaScript.
+
 # 1.2. Nền tảng Node-RED và Lập trình Dựa trên Luồng (Flow-Based Programming)
 
 - Node-RED là công cụ lập trình trực quan chạy trên nền Node.js runtime.
@@ -302,17 +305,20 @@ EOF
     - Node `function`: Nơi thực thi mã lệnh JavaScript tùy chỉnh để thực hiện các thuật toán xử lý dữ liệu (tính toán, sắp xếp, lọc dữ liệu) trên `msg.payload`.
 
     - Node `http response`: Đóng vai trò đóng gói và gửi trả lại kết quả HTTP Response kèm theo dữ liệu JSON cho client.
+  
   # 1.3. Cơ chế Bảo mật Trình duyệt: Same-Origin Policy, CORS và Mixed Content
   - Chính sách cùng Nguồn gốc (Same-Origin Policy - SOP): Cơ chế bảo mật cốt lõi của trình duyệt web ngăn chặn mã kịch bản từ một nguồn gốc (Domain A) đọc dữ liệu từ một nguồn gốc khác (Domain B) trừ khi được phép. Nguồn gốc bao gồm bộ ba: `[Protocol, Host, Port]`.
  - CORS (Cross-Origin Resource Sharing): Khi Frontend ở `https://web1.domain.com` trực tiếp gọi API đến `http://123.45.67.89:1880`, trình duyệt sẽ phát hiện khác biệt về Cổng ($1880 \neq 443$) và Giao thức ($HTTP \neq HTTPS$) nên lập tức chặn kết quả do vi phạm CORS.
  - Nội dung Hỗn hợp (Mixed Content): Trình duyệt chặn hoàn toàn các yêu cầu HTTP không mã hóa được phát xuất từ một trang web chạy trên HTTPS để bảo vệ an ninh thông tin.
 - Giải pháp Reverse Proxy với Nginx: Bằng cách dùng Nginx hứng sẵn yêu cầu tại `/api/` cùng tên miền `https://web1.domain.com/api/tacke` và đẩy nội bộ sang Node-RED, trình duyệt hiểu rằng Client và API nằm cùng chung một nguồn gốc. Nhờ đó giải quyết triệt để cả hai lỗi nguy hiểm CORS và Mixed Content mà không cần mở cổng 1880 ra ngoài.
+
 # 1.4. Lập trình Asynchronous JavaScript với Fetch API
 
 - Fetch API: Cung cấp giao diện hiện đại đại diện cho các tài nguyên mạng thông qua các đối tượng `Promise`.
 
 - Cú pháp `async / await`: Giúp lập trình viên viết mã bất đồng bộ (Asynchronous) theo phong cách tuần tự trực quan, dễ đọc, dễ xử lý ngoại lệ bằng khối `try...catch` hơn so với cơ chế callback truyền thống.
-# 2. Các bước triển khai kỹ thuật và Mã nguồn chi tiết
+
+# II. Các bước triển khai kỹ thuật và Mã nguồn chi tiết
 **Bước 1**: Kiểm tra nginx/nginx.conf có chuyển tiếp /api/ sang Node-RED
 Trong thư mục ~/BTL_Web_NgoThiHien_K225480106014/, mở hoặc kiểm tra nginx/nginx.conf xem khối server của web1 đã có location /api/ trỏ về http://nodered:1880/api/ chưa:
 ```bash
@@ -371,6 +377,7 @@ return msg;
     - Double-click vào node -> để Status code là `200` -> bấm Done.
 
 **Bước 3:** Nối dây & bấm Deploy
+
 Kéo chuột nối chấm tròn phải của http in sang chấm tròn trái của function, rồi từ chấm tròn phải của function sang chấm tròn trái của http response.
 
 Nhìn góc trên cùng bên phải của giao diện Node-RED, bấm nút màu đỏ Deploy (nếu không thấy nút Deploy trên khung hiện tại, bạn có thể bấm biểu tượng phóng to cửa sổ hoặc cuộn thanh ngang/dọc ở cửa sổ VMware).
@@ -514,7 +521,33 @@ Mở http://localhost/ trên Firefox (hoặc tải lại nếu đang mở), bấ
    - Ô tổng cộng 1,689 VNĐ
  
  <img width="680" height="379" alt="image" src="https://github.com/user-attachments/assets/691ce358-91a8-40a2-b6ec-dc7778ba52fe" />
+ 
 ## III.Tổng kết và bài học rút ra
+
 ## 1. Phân tích các lỗi kỹ thuật đã gặp phải
-Lỗi dán nhầm chỉ thị cấu hình Nginx ra dòng lệnh Bash (command not found)
-Hiện tượng: Khi cấu hình nginx/nginx.conf qua Terminal, các dòng proxy_set_header ... bị chạy trực tiếp ngoài khối ghi file hoặc xuất hiện ký tự thừa trước lệnh cat (như }cat nginx/nginx.conf), dẫn đến Bash báo lỗi command not found.   Nguyên nhân: Copy/dán từng dòng lệnh vào shell không nằm trong khối redirect cat << 'EOF' > nginx/nginx.conf hoặc gõ lẫn ký tự không thuộc cú pháp lệnh Linux. 
+- Lỗi dán nhầm chỉ thị cấu hình Nginx ra dòng lệnh Bash (command not found)
+   - Hiện tượng: Khi cấu hình `nginx/nginx.conf` qua Terminal, các dòng `proxy_set_header `... bị chạy trực tiếp ngoài khối ghi file hoặc xuất hiện ký tự thừa trước lệnh `cat` (như `}cat nginx/nginx.conf)`, dẫn đến Bash báo lỗi command not found.
+   -  Nguyên nhân: Copy/dán từng dòng lệnh vào shell không nằm trong khối redirect `cat << 'EOF' > nginx/nginx.conf `hoặc gõ lẫn ký tự không thuộc cú pháp lệnh Linux.
+ - Lỗi truy cập trình duyệt với chuỗi giữ chỗ `<IP_UBUNTU> (Server Not Found)`
+   - Hiện tượng: Gõ nguyên địa chỉ có chứa` <IP_UBUNTU>:1880` trên Firefox khiến trình duyệt chuyển hướng tìm kiếm trên Google và trả về `Server Not Found`.
+   -  Nguyên nhân: Chưa thay thế giá trị giữ chỗ `<IP_UBUNTU>` bằng địa chỉ truy cập thực tế (`localhost:1880` khi mở trực tiếp trên máy ảo Ubuntu).
+ -  Lỗi gọi endpoint` /tacke` trước khi luồng Node-RED sẵn sàng (`Cannot GET /tacke`)
+   - Hiện tượng: Truy cập `http://localhost:1880/tacke `nhận phản hồi` Cannot GET /tacke`.
+   - Nguyên nhân: Node `http in` trên luồng Node-RED chưa được hoàn tất cấu hình phương thức/đường dẫn hoặc luồng chưa được `Deploy` (cập nhật triển khai) lên runtime của Node-RED
+## 2. Phương pháp khắc phục
+-Ghi lại toàn bộ tệp cấu hình và kiểm thử Nginx trước khi khởi động lại
+
+   - Ghi đè hoàn chỉnh `nginx/nginx.conf` bằng `cat << 'EOF' > nginx/nginx.conf` với khối `location /api/` trỏ về `http://nodered:1880/api/`, sau đó chạy `docker compose exec nginx nginx -t` && `docker compose restart nginx` để xác thực cú pháp và áp dụng cấu hình sạch.
+- Sử dụng đúng địa chỉ cục bộ khi thao tác trên máy ảo Ubuntu
+
+   - Truy cập giao diện quản trị Node-RED tại `http://localhost:1880` và giao diện web1 tại `http://localhost` thay vì dùng chuỗi giữ chỗ `<IP_UBUNTU>`.
+- Hoàn thiện cấu hình node và bấm Deploy trên Node-RED
+   - Cấu hình đầy đủ node` http in` (phương thức GET), nối dây đủ chuỗi `http in` $\rightarrow$ `function` $\rightarrow$ `http response` và bấm `Deploy` để kích hoạt endpoint trên máy chủ Node-RED. 
+-Đồng bộ đường dẫn` /api/tacke` giữa Nginx Reverse Proxy và Node-RED
+
+   - Cập nhật thuộc tính URL của node http in trên Node-RED thành` /api/tacke` để khớp với cấu hình chuyển tiếp `/api/` của `Nginx`, bấm Deploy lại, sau đó kiểm thử lại nút gọi API trên `web1` để xác nhận bảng dữ liệu và tổng tiền `(1,689 VNĐ)` hiển thị thành công.
+ ## 3. Kiến thức rút ra từ Bài tập 2
+- Sự khớp nhau giữa Reverse Proxy và đường dẫn API là điều kiện bắt buộc: Khi đứng sau Nginx Reverse Proxy, đường dẫn thực tế mà dịch vụ backend nhận được phụ thuộc vào cách cấu hình location và proxy_pass. Sai lệch một tiền tố như /api sẽ dẫn ngay tới lỗi 404 ở tầng ứng dụng/proxy.
+-  Quy trình làm việc theo luồng trong Node-RED: Hiểu rõ cách http in tiếp nhận request HTTP, function xử lý msg.payload và msg.headers (như sắp xếp giảm dần theo money, tính tổng bằng reduce() và đặt Content-Type: application/json; charset=utf-8), và http response trả kết quả HTTP 200 về phía client.
+-   Tích hợp Frontend bất đồng bộ qua đường dẫn tương đối: Sử dụng fetch("/api/tacke") kết hợp async/await giúp giao diện web1 gọi API mượt mà, kiểm tra response.ok và cập nhật động bảng danh sách cùng tổng giá trị lên trang mà không cần tải lại toàn bộ trang.
+-   Tác phong kiểm chứng và lưu vết minh chứng: Mỗi thay đổi cấu hình hoặc luồng đều cần được kiểm chứng bằng thực tế (kiểm tra cú pháp, mở endpoint/giao diện kiểm tra kết quả) và lưu ảnh toàn màn hình tương ứng (images/06_nodered_flow.png, images/07_api_json.png, images/08_web1_api_hienthi.png) để đối chiếu rõ ràng trong báo cáo.  
